@@ -1,7 +1,9 @@
 if ENV["CI_ENABLE_COVERAGE"]
   require "simplecov"
+  require "simplecov_json_formatter"
   SimpleCov.formatters = SimpleCov::Formatter::MultiFormatter.new([
     SimpleCov::Formatter::HTMLFormatter,
+    SimpleCov::Formatter::JSONFormatter,
   ])
 
   SimpleCov.start do
