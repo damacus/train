@@ -35,10 +35,23 @@ steps:
           image: ruby:4.0-bookworm
 
 
-  # Windows Ruby 4.0 runs in .github/workflows/verify-windows.yml.
   - label: run-tests-ruby-3.4-windows
     command:
       - /workdir/.expeditor/buildkite/verify.ps1
+    expeditor:
+      executor:
+        docker:
+          environment:
+            - BUILDKITE
+          host_os: windows
+          shell: [ "powershell", "-Command" ]
+          image: rubydistros/windows-2019:3.4
+
+  # This worker image supplies Windows Server 2019. The script installs Ruby 4
+  # because the image repository does not publish a Ruby 4 tag.
+  - label: run-tests-ruby-4.0-windows
+    command:
+      - /workdir/.expeditor/buildkite/verify.ps1 -InstallRuby4
     expeditor:
       executor:
         docker:
