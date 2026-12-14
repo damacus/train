@@ -7,6 +7,7 @@ require_relative "train/plugins"
 require_relative "train/errors"
 require_relative "train/platforms"
 require "addressable/uri" unless defined?(Addressable::URI)
+require "ipaddr" unless defined?(IPAddr)
 
 module Train
   # Create a new transport instance, with the plugin indicated by the
@@ -126,7 +127,7 @@ module Train
   # @param string [string] URI string, e.g. `schema://domain.com`
   # @return [Addressable::URI] parsed URI object
   def self.parse_uri(string)
-    u = Addressable::URI.parse(string)
+    u = Addressable::URI.parse(bracket_ipv6_host(string))
     # A use-case we want to catch is parsing empty URIs with a schema
     # e.g. mock://. To do this, we match it manually and fake the hostname
     if u.scheme && (u.host.nil? || u.host.empty?) && u.path.empty?
@@ -144,6 +145,17 @@ module Train
     raise Train::UserError, e
   end
   private_class_method :parse_uri
+
+  # Train accepts unbracketed IPv6 targets with the port as the final component.
+  def self.bracket_ipv6_host(string)
+    match = %r{\A([a-z][a-z0-9+.-]*://(?:[^/?#@]*@)?)([a-f0-9:.]+):([0-9]+)(?=[/?#]|\z)}i.match(string)
+    return string unless match && IPAddr.new(match[2]).ipv6?
+
+    string.sub(match[0], "#{match[1]}[#{match[2]}]:#{match[3]}")
+  rescue IPAddr::InvalidAddressError
+    string
+  end
+  private_class_method :bracket_ipv6_host
 
   # Examine the given credential information, and if all is well,
   # return the transport name.
