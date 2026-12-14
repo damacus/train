@@ -9,22 +9,14 @@ expeditor:
 steps:
 
   # make sure lint runs on the oldest Ruby we support so we catch any new Ruby-isms here
-  - label: lint-ruby-3.2
+  - label: lint-ruby-3.4
     command:
       - RAKE_TASK=lint /workdir/.expeditor/buildkite/verify.sh
     expeditor:
       executor:
         docker:
-          image: ruby:3.2-bullseye
+          image: ruby:3.4-bookworm
 
-
-  - label: run-tests-ruby-3.2
-    command:
-      - /workdir/.expeditor/buildkite/verify.sh
-    expeditor:
-      executor:
-        docker:
-          image: ruby:3.2-bullseye
 
   - label: run-tests-ruby-3.4
     command:
@@ -32,21 +24,18 @@ steps:
     expeditor:
       executor:
         docker:
-          image: ruby:3.4-bullseye
+          image: ruby:3.4-bookworm
 
-
-  - label: run-tests-ruby-3.3-windows
+  - label: run-tests-ruby-4.0
     command:
-      - /workdir/.expeditor/buildkite/verify.ps1
+      - /workdir/.expeditor/buildkite/verify.sh
     expeditor:
       executor:
         docker:
-          environment:
-            - BUILDKITE
-          host_os: windows
-          shell: ["powershell", "-Command"]
-          image: rubydistros/windows-2019:3.3
+          image: ruby:4.0-bookworm
 
+
+  # Windows Ruby 4.0 runs in .github/workflows/verify-windows.yml.
   - label: run-tests-ruby-3.4-windows
     command:
       - /workdir/.expeditor/buildkite/verify.ps1
@@ -58,4 +47,3 @@ steps:
           host_os: windows
           shell: [ "powershell", "-Command" ]
           image: rubydistros/windows-2019:3.4
-
