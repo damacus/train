@@ -26,6 +26,8 @@ Train supports:
 * VMware via PowerCLI
 * Habitat
 
+Train and Train Core require Ruby 3.4 or later. CI tests Ruby 3.4 and 4.0.
+
 # Examples
 
 ## Setup

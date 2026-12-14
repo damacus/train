@@ -40,7 +40,7 @@ train/
 ```
 
 ### Key Technologies
-- **Ruby**: Primary language (Ruby 2.7+)
+- **Ruby**: Primary language (Ruby 3.4 minimum)
 - **Minitest**: Primary testing framework
 - **SimpleCov**: Code coverage tool
 - **Bundler**: Ruby dependency management

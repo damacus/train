@@ -6,12 +6,7 @@ group :test do
   gem "rake", "~> 13.0"
   gem "chefstyle", "2.2.3"
   gem "concurrent-ruby", "~> 1.0"
-  if Gem.ruby_version < Gem::Version.new("3.1.0")
-    # byebug 12.0.0+ requires Ruby 3.1+
-    gem "byebug", "~> 11.0"
-  else
-    gem "byebug"
-  end
+  gem "byebug"
   gem "m"
   gem "ed25519" # ed25519 ssh key support
   gem "bcrypt_pbkdf" # ed25519 ssh key support
@@ -25,13 +20,11 @@ group :test do
   gem "simplecov", "~> 0.21"
   gem "simplecov_json_formatter"
 end
-#  uncomment when you resume integration testing
-# if Gem.ruby_version >= Gem::Version.new("2.7.0")
-#   group :integration do
-#     gem "berkshelf", ">= 6.0"
-#     gem "test-kitchen", ">= 2"
-#     gem "kitchen-vagrant"
-#   end
+# Uncomment when you resume integration testing.
+# group :integration do
+#   gem "berkshelf", ">= 6.0"
+#   gem "test-kitchen", ">= 2"
+#   gem "kitchen-vagrant"
 # end
 
 group :tools do
